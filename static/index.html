@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>分镜工坊</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js?v=3"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="分镜工坊首页"><span class="brand-mark" aria-hidden="true">▸</span>分镜工坊</a>
+      <button class="button secondary" id="settingsButton" type="button">视频模型设置</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="title-row">
+      <div><h1>分镜</h1><p id="overview" class="muted">正在加载工作台</p></div>
+      <button id="exportButton" class="button primary" type="button" disabled>合成 MP4</button>
+    </div>
+
+    <section class="library-bar" aria-label="项目素材库">
+      <div><h2>项目素材</h2><p id="libraryCount" class="help">保存在此浏览器，可在本项目的镜头中复用。</p></div>
+      <button id="libraryButton" class="button secondary" type="button" disabled>打开素材库</button>
+    </section>
+    <section class="workspace" aria-label="分镜工作台">
+      <aside class="rail">
+        <div class="rail-heading"><strong>镜头列表</strong><button class="button secondary small" id="addButton" type="button">＋ 添加</button></div>
+        <nav class="shot-list" id="shotList" aria-label="镜头顺序"></nav>
+      </aside>
+      <div id="editorPane" class="editor" aria-live="off"></div>
+    </section>
+    <section id="exportPane" class="exports" aria-label="已合成视频" hidden></section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm">
+      <div class="dialog-top"><h2>视频模型设置</h2><button class="button icon" type="button" data-close aria-label="关闭">×</button></div>
+      <label class="field">视频模型<select id="modelField" name="model"></select></label>
+      <div class="pair">
+        <label class="field">分辨率<select id="resolutionField" name="resolution"></select></label>
+        <label class="field">画面比例<select id="ratioField" name="ratio"></select></label>
+      </div>
+      <label class="field">MiniMax API Key<input id="keyField" name="key" type="password" spellcheck="false" autocomplete="off"></label>
+      <p id="keyHint" class="help"></p>
+      <p id="settingsError" class="error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close>取消</button><button class="button primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="libraryDialog" class="library-dialog">
+    <div class="dialog-top"><h2 id="libraryTitle">项目素材库</h2><button class="button icon" type="button" data-close aria-label="关闭">×</button></div>
+    <div class="library-tools">
+      <p id="libraryHint" class="help"></p>
+      <label class="button secondary file-button" id="libraryUpload">＋ 添加文件<input id="libraryInput" type="file" multiple aria-label="添加项目文件"></label>
+    </div>
+    <div id="libraryItems" class="library-items"></div>
+    <div id="libraryActions" class="dialog-actions" hidden><button class="button primary" id="libraryApply" type="button">使用所选图片</button></div>
+  </dialog>
+  <dialog id="previewDialog" class="preview-dialog">
+    <div class="dialog-top"><h2>成片预览</h2><button class="button icon" type="button" data-close aria-label="关闭">×</button></div>
+    <video id="finalVideo" controls playsinline preload="metadata" aria-label="合成视频"></video>
+    <div class="dialog-actions"><a id="previewDownload" class="button secondary" download>下载 MP4</a></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

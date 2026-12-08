@@ -1,0 +1,10 @@
+.venv/
+.data/
+.data.migrated/
+__pycache__/
+.ruff_cache/
+node_modules/
+.env
+.env.*
+minimax_apikey.txt
+*.key
