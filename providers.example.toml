@@ -1,0 +1,111 @@
+[defaults]
+model = "MiniMax-H3"
+resolution = "768P"
+ratio = "16:9"
+
+[providers.minimax]
+label = "官方 MiniMax"
+base_url = "https://api.minimax.cn"
+base_urls = ["https://api.minimax.cn", "https://api.minimax.io"]
+base_url_env = "SHOT_VIDEO_API"
+key_file = ""
+key_file_env = "SHOT_VIDEO_KEY_FILE"
+key_env = "MINIMAX_API_KEY"
+key_header = "X-MiniMax-Key"
+key_storage = "shot-studio-minimax-key"
+task_prefix = ""
+submit_path = "/v2/video_generation"
+status_path = "/v2/query/video_generation/{task_id}"
+result_hosts = ["aliyuncs.com", "hailuoai.com", "minimax.io", "minimax.cn", "minimaxi.com"]
+
+[providers.minimax.models.MiniMax-H3]
+resolutions = ["480P", "768P", "2K"]
+min_duration = 4
+
+[providers.minimax.models.MiniMax-H3-Highspeed]
+resolutions = ["480P", "768P"]
+min_duration = 4
+
+[providers.minimax.models.MiniMax-H3-Lite]
+resolutions = ["480P", "768P"]
+min_duration = 4
+
+[providers.minimax.models.MiniMax-H3-Max]
+resolutions = ["480P", "768P"]
+min_duration = 5
+
+[providers.local]
+label = "自建 H3"
+base_url = ""
+base_urls = []
+base_url_env = "SHOT_H3_API"
+key_file = ""
+key_file_env = "SHOT_H3_KEY_FILE"
+key_env = "SHOT_H3_API_KEY"
+key_header = "X-Self-Hosted-H3-Key"
+key_storage = "shot-studio-self-hosted-h3-key"
+task_prefix = "local"
+submit_path = "/v2/video_generation"
+status_path = "/v2/query/video_generation/{task_id}"
+result_path = "/v2/video_generation/{task_id}/video"
+
+[providers.local.models.MiniMax-H3-Self-Hosted]
+label = "自建 MiniMax H3"
+hint = "文生视频和首帧、尾帧、首尾帧使用 T8 8 步。参考图使用标准模式。"
+resolutions = ["480P", "768P"]
+min_duration = 4
+request_model = "MiniMax-H3"
+request_options = { speed = "fast" }
+mode_options = { reference = { speed = "standard" } }
+
+[providers.ark]
+label = "火山方舟 Seedance"
+protocol = "ark"
+base_url = "https://ark.cn-beijing.volces.com"
+key_file = ""
+key_file_env = "SHOT_ARK_KEY_FILE"
+key_env = "ARK_API_KEY"
+key_header = "X-Ark-Key"
+key_storage = "shot-studio-ark-key"
+task_prefix = "ark"
+submit_path = "/api/v3/contents/generations/tasks"
+status_path = "/api/v3/contents/generations/tasks/{task_id}"
+result_hosts = [
+    "ark-content-generation-cn-beijing.tos-cn-beijing.volces.com",
+    "ark-acg-cn-beijing.tos-cn-beijing.volces.com",
+]
+
+[providers.ark.models.doubao-seedance-2-0-260128]
+label = "Seedance 2.0"
+resolutions = ["480p", "720p", "1080p", "4k"]
+hevc_resolutions = ["4k"]
+min_duration = 4
+
+[providers.ark.models.doubao-seedance-2-0-fast-260128]
+label = "Seedance 2.0 Fast"
+resolutions = ["480p", "720p"]
+min_duration = 4
+
+[providers.ark.models.doubao-seedance-2-0-mini-260615]
+label = "Seedance 2.0 Mini"
+resolutions = ["480p", "720p"]
+min_duration = 4
+
+[providers.ark.models.doubao-seedance-2-5-260628]
+label = "Seedance 2.5"
+resolutions = ["480p", "720p", "1080p", "4k"]
+hevc_resolutions = ["1080p", "4k"]
+min_duration = 4
+max_duration = 30
+max_references = 30
+adaptive_modes = ["first", "both"]
+mode_options = { reference = { omni_reference_task_type = "reference" } }
+
+[providers.ark.models.doubao-seedance-2-5-flash-261115]
+label = "Seedance 2.5 Flash"
+resolutions = ["480p", "720p"]
+min_duration = 4
+max_duration = 30
+max_references = 10
+adaptive_modes = ["first", "both"]
+mode_options = { reference = { omni_reference_task_type = "reference" } }

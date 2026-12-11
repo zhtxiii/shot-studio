@@ -2,7 +2,7 @@ import { FFmpeg } from "/vendor/ffmpeg/index.js";
 
 function canvas({ ratio, resolution }) {
   const [width, height] = ratio.split(":").map(Number);
-  const short = { "480P": 480, "768P": 720, "2K": 1080 }[resolution];
+  const short = { "480p": 480, "768p": 720, "720p": 720, "2k": 1080, "1080p": 1080, "4k": 1080 }[resolution.toLowerCase()];
   const scale = short / Math.min(width, height);
   return [Math.round(width * scale / 2) * 2, Math.round(height * scale / 2) * 2];
 }

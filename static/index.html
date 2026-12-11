@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>分镜工坊</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script type="module" src="/static/app.js?v=3"></script>
+  <link rel="stylesheet" href="/static/style.css?v=12">
+  <script type="module" src="/static/app.js?v=12"></script>
 </head>
 <body>
   <header class="top">
@@ -28,7 +28,15 @@
     </section>
     <section class="workspace" aria-label="分镜工作台">
       <aside class="rail">
-        <div class="rail-heading"><strong>镜头列表</strong><button class="button secondary small" id="addButton" type="button">＋ 添加</button></div>
+        <div class="rail-heading">
+          <strong>镜头列表</strong>
+          <div class="tools">
+            <button class="button secondary small" id="addButton" type="button">＋ 镜头</button>
+            <label class="button secondary small file-button" title="在当前镜头后插入视频">插入视频
+              <input id="insertVideo" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm" aria-label="在当前镜头后插入视频">
+            </label>
+          </div>
+        </div>
         <nav class="shot-list" id="shotList" aria-label="镜头顺序"></nav>
       </aside>
       <div id="editorPane" class="editor" aria-live="off"></div>
@@ -36,16 +44,40 @@
     <section id="exportPane" class="exports" aria-label="已合成视频" hidden></section>
   </main>
 
+  <dialog id="promptTemplateDialog" aria-labelledby="promptTemplateTitle">
+    <form id="promptTemplateForm">
+      <div class="dialog-top"><h2 id="promptTemplateTitle"></h2><button class="button icon" type="button" data-close aria-label="关闭">×</button></div>
+      <div id="promptTemplateFields" class="template-fields"></div>
+      <p id="promptTemplateError" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-close>取消</button>
+        <button class="button primary" id="promptTemplateApply" type="submit">填入提示词</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="settingsDialog">
     <form id="settingsForm">
       <div class="dialog-top"><h2>视频模型设置</h2><button class="button icon" type="button" data-close aria-label="关闭">×</button></div>
-      <label class="field">视频模型<select id="modelField" name="model"></select></label>
+      <label class="field">视频模型<select id="modelField" name="model" aria-describedby="modelId"></select></label>
+      <p id="modelId" class="help endpoint-preview"></p>
+      <label class="field">视频 API 地址<input id="apiBaseField" name="api_base" type="url" list="apiBaseOptions"
+        required maxlength="300" inputmode="url" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="apiEndpoint"></label>
+      <datalist id="apiBaseOptions"></datalist>
+      <p id="apiEndpoint" class="help endpoint-preview"></p>
+      <div class="field">
+        <label for="keyField">API Key</label>
+        <div class="key-entry">
+          <input id="keyField" name="key" type="password" maxlength="2048" spellcheck="false" autocomplete="off" aria-describedby="keyHint">
+          <button class="button secondary" id="toggleKey" type="button" aria-controls="keyField">显示密钥</button>
+        </div>
+      </div>
+      <p id="keyHint" class="help"></p>
       <div class="pair">
         <label class="field">分辨率<select id="resolutionField" name="resolution"></select></label>
         <label class="field">画面比例<select id="ratioField" name="ratio"></select></label>
       </div>
-      <label class="field">MiniMax API Key<input id="keyField" name="key" type="password" spellcheck="false" autocomplete="off"></label>
-      <p id="keyHint" class="help"></p>
+      <p id="modelHint" class="help" hidden></p>
+      <p class="help">时长、提示词和图片在各个镜头里填写。</p>
       <p id="settingsError" class="error" role="alert" hidden></p>
       <div class="dialog-actions"><button class="button secondary" type="button" data-close>取消</button><button class="button primary" type="submit">保存</button></div>
     </form>
